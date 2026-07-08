@@ -440,6 +440,151 @@
     .footer-links a:hover { color:rgba(255,255,255,.8); }
     .footer-copy { font-size:.75rem; color:rgba(255,255,255,.25); }
 
+    /* ─── SCROLL PROGRESS BAR ─────────────────── */
+    .scroll-progress {
+      position: fixed; top:0; left:0;
+      height: 3px; width: 0%;
+      background: linear-gradient(to right, var(--terra), #E8A88A);
+      z-index: 300;
+      transition: width .1s linear;
+    }
+
+    /* ─── REVEAL ANIMATIONS ───────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.visible { opacity:1; transform:none; }
+
+    .reveal-left { opacity:0; transform:translateX(-64px); transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+    .reveal-left.visible { opacity:1; transform:none; }
+
+    .reveal-right { opacity:0; transform:translateX(64px); transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+    .reveal-right.visible { opacity:1; transform:none; }
+
+    .reveal-scale { opacity:0; transform:scale(.92); transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+    .reveal-scale.visible { opacity:1; transform:scale(1); }
+
+    /* staggered children */
+    .stagger > * {
+      opacity:0; transform:translateY(36px);
+      transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+    }
+    .stagger.visible > * { opacity:1; transform:none; }
+    .stagger.visible > *:nth-child(1) { transition-delay:.05s; }
+    .stagger.visible > *:nth-child(2) { transition-delay:.15s; }
+    .stagger.visible > *:nth-child(3) { transition-delay:.25s; }
+    .stagger.visible > *:nth-child(4) { transition-delay:.35s; }
+    .stagger.visible > *:nth-child(5) { transition-delay:.45s; }
+    .stagger.visible > *:nth-child(6) { transition-delay:.55s; }
+
+    /* hero entrance (plays on load) */
+    @keyframes heroFadeUp {
+      from { opacity:0; transform:translateY(40px); }
+      to   { opacity:1; transform:none; }
+    }
+    .hero-eyebrow { animation:heroFadeUp .9s .2s cubic-bezier(.16,1,.3,1) both; }
+    .hero-h1      { animation:heroFadeUp 1s .35s cubic-bezier(.16,1,.3,1) both; }
+    .hero-desc    { animation:heroFadeUp 1s .5s cubic-bezier(.16,1,.3,1) both; }
+    .hero-ctas    { animation:heroFadeUp 1s .65s cubic-bezier(.16,1,.3,1) both; }
+    .hero-socials { animation:heroFadeUp 1s .85s cubic-bezier(.16,1,.3,1) both; }
+    .ryt-badge    { animation:heroFadeUp 1s 1s cubic-bezier(.16,1,.3,1) both; }
+
+    @keyframes heroImgIn {
+      from { opacity:0; transform:scale(1.08); }
+      to   { opacity:1; transform:scale(1); }
+    }
+    .hero-right img { animation:heroImgIn 1.6s .1s cubic-bezier(.16,1,.3,1) both; }
+
+    /* parallax layers */
+    .parallax { will-change: transform; }
+
+    /* skills marquee — infinite scroll */
+    .skills-scroll {
+      mask-image:linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+    .marquee-track {
+      display:flex; gap:32px; align-items:center;
+      animation: marquee 28s linear infinite;
+      width:max-content;
+    }
+    .skills-strip:hover .marquee-track { animation-play-state:paused; }
+    @keyframes marquee {
+      from { transform:translateX(0); }
+      to   { transform:translateX(-50%); }
+    }
+
+    /* stat counters */
+    .stats-band {
+      background:#fff;
+      padding:72px 64px;
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:32px; text-align:center;
+      border-bottom:1px solid rgba(0,0,0,.05);
+    }
+    .stat-item .stat-num {
+      font-family:'Playfair Display',serif;
+      font-size:3.2rem; font-weight:700;
+      color:var(--terra); line-height:1;
+      display:block; margin-bottom:10px;
+    }
+    .stat-item .stat-label {
+      font-size:.72rem; font-weight:500; letter-spacing:2.5px;
+      text-transform:uppercase; color:var(--light);
+    }
+
+    /* class card — richer hover */
+    .class-card { cursor:default; }
+    .class-card .card-icon { transition:transform .35s cubic-bezier(.34,1.56,.64,1); display:inline-block; }
+    .class-card:hover .card-icon { transform:scale(1.25) rotate(-6deg); }
+
+    /* cert items slide-in feel */
+    .cert-item { transition:background .3s, transform .3s; }
+    .cert-item:hover { background:rgba(255,255,255,.12); transform:translateX(8px); }
+
+    /* section title underline draw */
+    .title-line {
+      display:block; width:64px; height:3px;
+      background:var(--terra); margin-top:20px;
+      transform:scaleX(0); transform-origin:left;
+      transition:transform .8s .3s cubic-bezier(.16,1,.3,1);
+    }
+    .visible .title-line, .visible ~ .title-line { transform:scaleX(1); }
+    .reveal.visible .title-line { transform:scaleX(1); }
+
+    /* floating breathing circle deco */
+    .breath-circle {
+      position:absolute;
+      border:1.5px solid rgba(176,90,56,.25);
+      border-radius:50%;
+      animation:breathe 6s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes breathe {
+      0%,100% { transform:scale(1); opacity:.5; }
+      50%     { transform:scale(1.18); opacity:1; }
+    }
+
+    /* back-to-top */
+    .back-top {
+      position:fixed; bottom:28px; right:28px;
+      width:48px; height:48px; border-radius:50%;
+      background:var(--terra); color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; text-decoration:none;
+      opacity:0; pointer-events:none; transform:translateY(16px);
+      transition:opacity .3s, transform .3s, background .2s;
+      z-index:250;
+      box-shadow:0 8px 24px rgba(176,90,56,.4);
+    }
+    .back-top.show { opacity:1; pointer-events:auto; transform:none; }
+    .back-top:hover { background:var(--terra-d); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+
     /* ─── RESPONSIVE ──────────────────────────── */
     @media (max-width:900px) {
       nav { padding:18px 28px; }
@@ -459,6 +604,8 @@
       .contact-wrap { grid-template-columns:1fr; gap:48px; }
       footer { padding:32px 28px; flex-direction:column; text-align:center; }
       .skills-strip { padding:28px 28px; }
+      .stats-band { grid-template-columns:repeat(2,1fr); padding:56px 28px; gap:40px; }
+      .stat-item .stat-num { font-size:2.4rem; }
     }
   </style>
 </head>
@@ -507,39 +654,45 @@
     </div>
   </section>
 
-  <!-- SKILLS STRIP -->
+  <!-- SKILLS STRIP (infinite marquee) -->
   <div class="skills-strip">
     <span class="skills-label">Skills</span>
     <div class="skills-scroll">
-      <span class="skill-pill">Yoga Instruction</span>
-      <span class="skill-pill skill-dot">·</span>
-      <span class="skill-pill">Asana Alignment</span>
-      <span class="skill-pill skill-dot">·</span>
-      <span class="skill-pill">Vinyasa Flow</span>
-      <span class="skill-pill skill-dot">·</span>
-      <span class="skill-pill">Pranayama</span>
-      <span class="skill-pill skill-dot">·</span>
-      <span class="skill-pill">Basic Anatomy</span>
-      <span class="skill-pill skill-dot">·</span>
-      <span class="skill-pill">Class Sequencing</span>
-      <span class="skill-pill skill-dot">·</span>
-      <span class="skill-pill">Ashtanga Primary Series</span>
-      <span class="skill-pill skill-dot">·</span>
-      <span class="skill-pill">Ashtanga Intermediate Series</span>
-      <span class="skill-pill skill-dot">·</span>
-      <span class="skill-pill">Ayurveda Basics</span>
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+  </div>
+
+  <!-- STATS BAND -->
+  <div class="stats-band stagger" id="stats">
+    <div class="stat-item">
+      <span class="stat-num" data-count="500">0</span>
+      <span class="stat-label">Hours Certified</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="3">0</span>
+      <span class="stat-label">Years of Practice</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="2">0</span>
+      <span class="stat-label">Ashtanga Series</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="4">0</span>
+      <span class="stat-label">Class Formats</span>
     </div>
   </div>
 
   <!-- ABOUT -->
   <section id="about">
-    <div class="about-img">
-      <img src="anjali-nobg.png" alt="Anjali in yoga pose" style="object-fit:contain; object-position:bottom center; background:var(--cream);">
+    <div class="about-img reveal-left">
+      <img src="anjali-nobg.png" alt="Anjali in yoga pose" class="parallax" data-speed="0.06" style="object-fit:contain; object-position:bottom center; background:var(--cream);">
       <div class="about-img-overlay"></div>
+      <div class="breath-circle" style="width:180px;height:180px;top:12%;left:8%;"></div>
+      <div class="breath-circle" style="width:90px;height:90px;bottom:18%;right:14%;animation-delay:2s;"></div>
     </div>
-    <div class="about-content">
+    <div class="about-content reveal-right">
       <p class="section-eyebrow">About Anjali</p>
-      <h2 class="section-title">Where Science<br>Meets the Mat</h2>
+      <h2 class="section-title">Where Science<br>Meets the Mat<span class="title-line"></span></h2>
       <div class="about-body">
         <p>
           Anjali Langade is a <strong>500-Hour Registered Yoga Teacher</strong> certified by the Yoga Alliance, specialising in Ashtanga Vinyasa Yoga. With over three years of dedicated practice and a deep command of the Primary and Intermediate Ashtanga Series, she brings precision, warmth, and clarity to every class.
@@ -551,7 +704,7 @@
           Whether you are stepping onto the mat for the very first time or looking to deepen an existing practice, Anjali creates a space that is welcoming, non-judgmental, and deeply transformative.
         </p>
       </div>
-      <div class="credential-grid">
+      <div class="credential-grid stagger">
         <div class="cred-card">
           <strong>500-Hour RYT</strong>
           <span>Yoga Alliance Certified</span>
@@ -574,13 +727,13 @@
 
   <!-- CLASSES -->
   <section id="classes">
-    <div class="classes-header">
+    <div class="classes-header reveal">
       <p class="section-eyebrow">How We Practice</p>
       <h2 class="section-title">Classes for Every Journey</h2>
       <p>From first-timers to experienced practitioners — find the format that works for your body, schedule, and goals.</p>
     </div>
 
-    <div class="classes-grid">
+    <div class="classes-grid stagger">
       <div class="class-card">
         <span class="card-icon">💻</span>
         <span class="card-mode online">Online · Live</span>
@@ -637,7 +790,7 @@
 
   <!-- CERTIFICATIONS / JOURNEY -->
   <section id="certifications">
-    <div class="cert-left">
+    <div class="cert-left reveal-left">
       <p class="section-eyebrow">Certifications & Journey</p>
       <h2 class="section-title" style="color:#fff;">Rooted in<br>Deep Learning</h2>
       <p>
@@ -645,7 +798,7 @@
       </p>
       <a href="#contact" class="btn-primary" style="width:fit-content;">Start Your Practice →</a>
     </div>
-    <div class="cert-cards">
+    <div class="cert-cards stagger">
       <div class="cert-item">
         <span class="cert-num">01</span>
         <div>
@@ -680,7 +833,7 @@
   <!-- CONTACT -->
   <section id="contact">
     <div class="contact-wrap">
-      <div class="contact-left">
+      <div class="contact-left reveal-left">
         <p class="section-eyebrow">Get in Touch</p>
         <h2 class="section-title">Ready to Begin<br>Your Journey?</h2>
         <p>Whether you have questions about which class is right for you, or you're ready to book your first session — Anjali would love to hear from you.</p>
@@ -709,7 +862,7 @@
         </a>
       </div>
 
-      <div class="contact-right">
+      <div class="contact-right reveal-right">
         <h3>Send a Message</h3>
         <p>Fill in your details and Anjali will get back to you within 24 hours.</p>
         <div class="form-row">
@@ -735,10 +888,92 @@
     <span class="footer-copy">© 2025 Anjali Langade · 500-Hour RYT · Bangalore, India</span>
   </footer>
 
+  <div class="scroll-progress" id="progress"></div>
+  <a href="#" class="back-top" id="backTop" aria-label="Back to top">↑</a>
+
   <script>
+    // ── Nav + scroll progress + back-to-top ──
     const nav = document.getElementById('navbar');
+    const progress = document.getElementById('progress');
+    const backTop = document.getElementById('backTop');
+
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('solid', window.scrollY > 80);
+      const y = window.scrollY;
+      nav.classList.toggle('solid', y > 80);
+      backTop.classList.toggle('show', y > 600);
+      const h = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (y / h * 100) + '%';
+      // parallax
+      document.querySelectorAll('.parallax').forEach(el => {
+        const r = el.getBoundingClientRect();
+        const speed = parseFloat(el.dataset.speed || 0.05);
+        el.style.transform = `translateY(${(r.top - innerHeight/2) * -speed}px)`;
+      });
+    }, { passive:true });
+
+    // ── Reveal on scroll (scroll-position based — works everywhere) ──
+    const revealEls = [...document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger')];
+    let statsDone = false;
+
+    function runCounters() {
+      if (statsDone) return;
+      statsDone = true;
+      document.querySelectorAll('.stat-num').forEach(num => {
+        const target = +num.dataset.count;
+        const dur = 1400, t0 = performance.now();
+        const timer = setInterval(() => {
+          const p = Math.min((performance.now() - t0) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          num.textContent = Math.round(target * eased) + (target >= 100 ? '+' : '');
+          if (p >= 1) clearInterval(timer);
+        }, 16);
+      });
+    }
+
+    function checkReveals() {
+      const vh = innerHeight;
+      for (let i = revealEls.length - 1; i >= 0; i--) {
+        const el = revealEls[i];
+        const top = el.getBoundingClientRect().top;
+        if (top < vh * 0.88) {
+          el.classList.add('visible');
+          if (el.id === 'stats') runCounters();
+          revealEls.splice(i, 1);
+        }
+      }
+    }
+
+    window.addEventListener('scroll', checkReveals, { passive:true });
+    window.addEventListener('load', checkReveals);
+    checkReveals();
+
+    // ── Infinite skills marquee ──
+    const skills = ['Yoga Instruction','Asana Alignment','Vinyasa Flow','Pranayama','Basic Anatomy','Class Sequencing','Ashtanga Primary Series','Ashtanga Intermediate Series','Ayurveda Basics','Yoga Theory','Teaching Methodology'];
+    const marquee = document.getElementById('marquee');
+    marquee.innerHTML = [...skills, ...skills]
+      .map(s => `<span class="skill-pill">${s}</span><span class="skill-pill" style="color:var(--terra)">·</span>`)
+      .join('');
+
+    // ── 3D tilt on class cards ──
+    document.querySelectorAll('.class-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - .5) * -6;
+        const ry = ((e.clientX - r.left) / r.width - .5) * 6;
+        card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+
+    // ── Magnetic CTA buttons ──
+    document.querySelectorAll('.btn-primary, .btn-ghost, .whatsapp-cta').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width/2) * .25;
+        const y = (e.clientY - r.top - r.height/2) * .35;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
   </script>
 
