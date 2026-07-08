@@ -3,840 +3,462 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Anjali Langade — 500-Hour RYT Certified Ashtanga Vinyasa Yoga Instructor based in Bangalore. Online & offline personal and group classes.">
+  <meta name="description" content="Anjali Langade — 500-Hour RYT Certified Ashtanga Vinyasa Yoga Instructor in Bangalore. Online & offline personal and group classes.">
   <title>Move with Anjali | Yoga Instructor Bangalore</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧘</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    /* ── Palette ──────────────────────────────────────────
-       Ivory   (primary bg)  : #F7F3EB
-       Terracotta (accent)   : #B05A45
-       Terracotta dark       : #8E4535
-       Terracotta light      : #FAE8E2
-       Black text            : #1a1a1a
-       Grey text             : #555 / #666 / #888
-       White                 : #ffffff
-    ──────────────────────────────────────────────────── */
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     html { scroll-behavior: smooth; }
 
+    :root {
+      --ivory:   #F9F5EE;
+      --cream:   #F0E8D8;
+      --sand:    #D9C9B0;
+      --terra:   #B05A38;
+      --terra-d: #8A4228;
+      --green:   #4A6741;
+      --green-l: #E8F0E4;
+      --charcoal:#1C1C1C;
+      --mid:     #555;
+      --light:   #888;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-weight: 300;
-      color: #2c2c2c;
-      background: #faf9f6;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
     }
 
-    /* NAV */
+    /* ─── NAV ─────────────────────────────────── */
     nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: transparent;
-      z-index: 100;
-      padding: 22px 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background 0.4s, padding 0.3s;
+      position: fixed; top:0; left:0; width:100%;
+      z-index: 200;
+      padding: 24px 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, padding .3s, box-shadow .4s;
     }
-
-    nav.scrolled {
-      background: rgba(250, 249, 246, 0.97);
-      backdrop-filter: blur(12px);
-      padding: 16px 60px;
-      box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+    nav.solid {
+      background: rgba(249,245,238,0.96);
+      backdrop-filter: blur(14px);
+      padding: 16px 64px;
+      box-shadow: 0 1px 24px rgba(0,0,0,.07);
     }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-style: italic;
+      color: #fff; text-decoration: none;
+      transition: color .3s;
+      letter-spacing: .5px;
+    }
+    nav.solid .nav-logo { color: var(--terra); }
 
-    nav.scrolled .logo { color: #5a7a5a; }
-    nav.scrolled ul a { color: #2c2c2c; }
-    nav.scrolled ul a:hover { color: #5a7a5a; }
-
-    nav .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
-      letter-spacing: 1.5px;
-      color: #B05A45;
-      font-weight: 500;
-      font-style: italic;
-      transition: color 0.3s;
+    .nav-links { list-style:none; display:flex; gap:36px; }
+    .nav-links a {
       text-decoration: none;
+      font-size: .75rem; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+      transition: color .2s;
     }
+    nav.solid .nav-links a { color: var(--charcoal); }
+    .nav-links a:hover { color:#fff; }
+    nav.solid .nav-links a:hover { color: var(--terra); }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 36px;
-    }
-
-    nav ul a {
-      text-decoration: none;
-      color: rgba(255,255,255,0.9);
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: color 0.2s;
-      font-weight: 400;
-    }
-
-    nav ul a:hover { color: #fff; }
-
-    /* HERO */
+    /* ─── HERO ────────────────────────────────── */
     .hero {
       position: relative;
-      height: 100vh;
-      min-height: 620px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(135deg, #F7F3EB 0%, #F0E4DA 45%, #EDD5C5 100%);
-    }
-
-    .profile-section {
-      position: absolute;
-      left: 48px;
-      top: 32vh;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .about-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.6rem;
-      font-style: italic;
-      font-weight: 700;
-      color: #B05A45;
-      letter-spacing: 1px;
-    }
-
-    .profile-blob {
-      position: relative;
-      left: auto;
-      top: auto;
-      transform: none;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      overflow: hidden;
-      z-index: 2;
-      background: #F0DDD2;
-      box-shadow: 0 12px 40px rgba(92, 46, 30, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .profile-blob img {
-      width: 160%;
-      height: 160%;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .top-band {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 30vh;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .top-band svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* decorative corner blobs */
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -60px; left: -60px;
-      width: 260px; height: 240px;
-      background: rgba(176, 90, 69, 0.30);
-      border-radius: 58% 42% 52% 48% / 44% 56% 44% 56%;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -60px; right: 20px;
-      width: 280px; height: 220px;
-      background: rgba(200, 155, 130, 0.75);
-      border-radius: 46% 54% 62% 38% / 54% 44% 56% 46%;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 60px;
+      height: 100vh; min-height: 640px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 0;
+      overflow: hidden;
     }
 
-    .hero-text {
-      max-width: 500px;
+    /* Left — warm gradient panel */
+    .hero-left {
+      background: linear-gradient(160deg, #2C1810 0%, #5C3020 40%, #8A4228 100%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px 64px;
+      position: relative; z-index:2;
+    }
+    .hero-left::after {
+      content:'';
+      position:absolute; top:0; right:-1px; bottom:0;
+      width:80px;
+      background: inherit;
+      clip-path: polygon(0 0, 100% 15%, 100% 85%, 0 100%);
     }
 
-    .hero-tagline {
-      font-size: 0.75rem;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: #B05A45;
+    .hero-eyebrow {
+      font-size:.72rem; font-weight:500; letter-spacing:4px;
+      text-transform:uppercase; color: rgba(255,255,255,.55);
       margin-bottom: 20px;
     }
-
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 5rem;
-      font-weight: 400;
-      line-height: 1.05;
-      color: #1a1a1a;
-      margin-bottom: 22px;
-    }
-
-    .hero-sub {
-      font-size: 0.95rem;
-      color: #555;
-      line-height: 1.85;
-      margin-bottom: 38px;
-      max-width: 360px;
-    }
-
-    .hero-image-col {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-    }
-
-    .hero-image-col img {
-      height: 95%;
-      max-height: 900px;
-      object-fit: contain;
-      object-position: bottom center;
-    }
-
-    .hero-yoga-text {
-      position: absolute;
-      right: -10px;
-      top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.72rem;
-      letter-spacing: 8px;
-      color: rgba(80,60,50,0.35);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .hero-socials {
-      position: absolute;
-      bottom: 48px;
-      right: 60px;
-      display: flex;
-      gap: 18px;
-      z-index: 3;
-    }
-
-    .hero-socials a {
-      color: #666;
-      font-size: 1.1rem;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .hero-socials a:hover { color: #B05A45; }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 36px;
-      background: #B05A45;
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 700; line-height: 1.05;
       color: #fff;
-      text-decoration: none;
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border-radius: 1px;
-      transition: all 0.2s;
-      margin-right: 12px;
-    }
-
-    .btn:hover {
-      background: #8E4535;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid #B05A45;
-      color: #B05A45;
-      margin-right: 0;
-    }
-
-    .btn-outline:hover {
-      background: #B05A45;
-      color: #fff;
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 90px 60px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: #B05A45;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: 2.2rem;
-      font-weight: normal;
-      color: #1a1a1a;
       margin-bottom: 28px;
-      line-height: 1.3;
+    }
+    .hero-h1 em { font-style:italic; color: #E8A88A; }
+
+    .hero-desc {
+      font-size: .95rem; line-height:1.85;
+      color: rgba(255,255,255,.65);
+      max-width: 380px; margin-bottom: 44px;
     }
 
-    /* BIO */
+    .hero-ctas { display:flex; gap:16px; flex-wrap:wrap; }
+
+    .btn-primary {
+      padding: 14px 36px;
+      background: var(--terra);
+      color: #fff;
+      text-decoration:none; font-size:.78rem;
+      font-weight:500; letter-spacing:2px;
+      text-transform:uppercase; border-radius:2px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--terra-d); transform:translateY(-1px); }
+
+    .btn-ghost {
+      padding: 14px 36px;
+      border: 1.5px solid rgba(255,255,255,.4);
+      color: rgba(255,255,255,.85);
+      text-decoration:none; font-size:.78rem;
+      font-weight:500; letter-spacing:2px;
+      text-transform:uppercase; border-radius:2px;
+      transition: all .2s;
+    }
+    .btn-ghost:hover { border-color:#fff; color:#fff; }
+
+    /* Social pill */
+    .hero-socials {
+      position:absolute; bottom:40px; left:64px;
+      display:flex; gap:20px; z-index:3;
+    }
+    .hero-socials a {
+      font-size:.7rem; font-weight:500; letter-spacing:1.5px;
+      text-transform:uppercase; color:rgba(255,255,255,.45);
+      text-decoration:none; transition:color .2s;
+    }
+    .hero-socials a:hover { color:#fff; }
+
+    /* Right — photo */
+    .hero-right {
+      position:relative; overflow:hidden;
+    }
+    .hero-right img {
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit:cover; object-position:center top;
+      filter: brightness(.88) contrast(1.05);
+    }
+    /* Vertical text */
+    .hero-vert {
+      position:absolute; right:20px; top:50%;
+      transform:translateY(-50%) rotate(90deg);
+      font-size:.65rem; letter-spacing:8px;
+      text-transform:uppercase; color:rgba(255,255,255,.3);
+      white-space:nowrap; z-index:3;
+      font-family:'Playfair Display',serif; font-style:italic;
+    }
+
+    /* Badge */
+    .ryt-badge {
+      position:absolute; bottom:40px; right:40px;
+      background:rgba(10,10,10,.55); backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:8px; padding:14px 20px;
+      color:#fff; text-align:center; z-index:3;
+    }
+    .ryt-badge strong { display:block; font-size:1.4rem; line-height:1; }
+    .ryt-badge span { font-size:.65rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.6); }
+
+    /* ─── ABOUT ───────────────────────────────── */
     #about {
-      background: #ffffff;
-      max-width: 100%;
-      padding: 90px 0;
+      background:#fff;
+      display:grid; grid-template-columns:1fr 1fr;
+      min-height:600px;
+    }
+    .about-img {
+      position:relative; overflow:hidden;
+    }
+    .about-img img {
+      width:100%; height:100%;
+      object-fit:cover; object-position:center;
+      display:block;
+    }
+    .about-img-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to right, transparent 60%, #fff 100%);
     }
 
-    .about-photo {
-      width: 100%;
-      border-radius: 4px;
-      overflow: hidden;
-      aspect-ratio: 3/4;
+    .about-content {
+      padding: 96px 72px 96px 48px;
+      display:flex; flex-direction:column; justify-content:center;
     }
-
-    .about-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
+    .section-eyebrow {
+      font-size:.7rem; font-weight:500; letter-spacing:4px;
+      text-transform:uppercase; color:var(--terra);
+      margin-bottom:14px;
     }
-
-    .about-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 60px;
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 80px;
-      align-items: start;
+    .section-title {
+      font-family:'Playfair Display',serif;
+      font-size: clamp(2rem,3.5vw,3rem);
+      font-weight:700; line-height:1.2;
+      color:var(--charcoal); margin-bottom:28px;
     }
-
-    .about-left .credentials {
-      margin-top: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .about-body {
+      font-size:.97rem; line-height:1.9;
+      color:var(--mid); margin-bottom:36px;
     }
+    .about-body p+p { margin-top:18px; }
 
-    .credential-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
+    .credential-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:16px; margin-top:8px;
     }
-
-    .credential-icon {
-      width: 32px;
-      height: 32px;
-      background: #FAE8E2;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-      margin-top: 2px;
+    .cred-card {
+      background:var(--ivory);
+      border-radius:8px; padding:18px 20px;
+      border-left:3px solid var(--terra);
     }
+    .cred-card strong { display:block; font-size:.82rem; font-weight:500; color:var(--charcoal); margin-bottom:4px; }
+    .cred-card span { font-size:.78rem; color:var(--light); }
 
-    .credential-text {
-      font-size: 0.9rem;
-      color: #555;
-      line-height: 1.5;
+    /* ─── SKILLS STRIP ────────────────────────── */
+    .skills-strip {
+      background: var(--charcoal);
+      padding: 32px 64px;
+      display:flex; align-items:center; gap:0;
+      overflow:hidden;
     }
-
-    .credential-text strong {
-      color: #1a1a1a;
-      display: block;
-      margin-bottom: 2px;
+    .skills-label {
+      font-size:.68rem; letter-spacing:3px; text-transform:uppercase;
+      color:rgba(255,255,255,.35); white-space:nowrap; margin-right:40px;
     }
-
-    .bio-text {
-      font-size: 1.08rem;
-      line-height: 1.95;
-      color: #444;
+    .skills-scroll {
+      display:flex; gap:32px; overflow:hidden;
+      mask-image:linear-gradient(to right, transparent, black 5%, black 95%, transparent);
     }
-
-    .bio-text p + p {
-      margin-top: 20px;
+    .skill-pill {
+      white-space:nowrap;
+      font-size:.8rem; font-weight:400; letter-spacing:.5px;
+      color:rgba(255,255,255,.65);
+      padding:0 8px;
     }
+    .skill-dot { color:var(--terra); margin-left:32px; }
 
-    .bio-quote {
-      border-left: 3px solid #B05A45;
-      padding-left: 24px;
-      margin: 28px 0;
-      font-size: 1.15rem;
-      color: #B05A45;
-      font-style: italic;
-      line-height: 1.7;
-    }
-
-    /* SKILLS */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .skill-tag {
-      padding: 7px 18px;
-      background: #FAE8E2;
-      color: #B05A45;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      letter-spacing: 0.5px;
-    }
-
-    /* CLASSES */
+    /* ─── CLASSES ─────────────────────────────── */
     #classes {
-      background: #F7F3EB;
-      max-width: 100%;
-      padding: 90px 0;
+      background: var(--ivory);
+      padding: 100px 64px;
     }
-
-    .classes-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 60px;
+    .classes-header {
+      text-align:center; max-width:560px; margin:0 auto 64px;
     }
+    .classes-header .section-title { margin-bottom:16px; }
+    .classes-header p { font-size:.97rem; color:var(--mid); line-height:1.8; }
 
     .classes-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin-top: 48px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:24px; max-width:1080px; margin:0 auto;
     }
 
     .class-card {
-      background: #ffffff;
-      border-radius: 6px;
-      padding: 40px;
-      border: 1px solid #EDE0D8;
-      transition: box-shadow 0.2s;
+      background:#fff; border-radius:12px;
+      padding:44px 40px;
+      border:1px solid rgba(0,0,0,.07);
+      transition:transform .25s, box-shadow .25s;
+      position:relative; overflow:hidden;
     }
-
-    .class-card:hover {
-      box-shadow: 0 8px 30px rgba(200, 112, 90, 0.12);
+    .class-card::before {
+      content:'';
+      position:absolute; top:0; left:0;
+      width:4px; height:100%;
+      background:var(--terra);
+      transform:scaleY(0); transform-origin:bottom;
+      transition:transform .3s;
     }
+    .class-card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,0,0,.09); }
+    .class-card:hover::before { transform:scaleY(1); }
 
-    .class-card .icon {
-      font-size: 2rem;
-      margin-bottom: 16px;
+    .card-mode {
+      display:inline-block;
+      font-size:.65rem; font-weight:500; letter-spacing:2px;
+      text-transform:uppercase; padding:5px 12px;
+      border-radius:20px; margin-bottom:20px;
     }
+    .card-mode.online { background:var(--green-l); color:var(--green); }
+    .card-mode.offline { background:#FEF0E8; color:var(--terra); }
 
+    .card-icon { font-size:2rem; margin-bottom:14px; display:block; }
     .class-card h3 {
-      font-size: 1.3rem;
-      font-weight: normal;
-      color: #1a1a1a;
-      margin-bottom: 12px;
+      font-family:'Playfair Display',serif;
+      font-size:1.3rem; font-weight:700;
+      color:var(--charcoal); margin-bottom:14px;
     }
-
-    .class-card .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      background: #FAE8E2;
-      color: #B05A45;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .class-card p {
-      font-size: 0.95rem;
-      color: #666;
-      line-height: 1.75;
-    }
-
+    .class-card p { font-size:.9rem; color:var(--mid); line-height:1.75; }
     .class-card ul {
-      margin-top: 14px;
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: #666;
-      line-height: 2;
+      margin-top:18px; padding-left:0;
+      list-style:none; display:flex; flex-direction:column; gap:8px;
+    }
+    .class-card ul li {
+      font-size:.85rem; color:var(--mid);
+      display:flex; align-items:flex-start; gap:10px;
+    }
+    .class-card ul li::before {
+      content:'→'; color:var(--terra);
+      font-size:.8rem; flex-shrink:0; margin-top:1px;
     }
 
-    /* CONTACT */
+    /* ─── CERT SECTION ────────────────────────── */
+    #certifications {
+      background: linear-gradient(135deg, #2C1810, #5C3020);
+      padding:100px 64px;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:80px; align-items:center;
+    }
+    .cert-left .section-title { color:#fff; }
+    .cert-left .section-eyebrow { color: #E8A88A; }
+    .cert-left p { font-size:.97rem; color:rgba(255,255,255,.65); line-height:1.85; margin-bottom:32px; }
+
+    .cert-cards { display:flex; flex-direction:column; gap:16px; }
+    .cert-item {
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:8px; padding:24px 28px;
+      display:flex; gap:20px; align-items:flex-start;
+    }
+    .cert-num {
+      font-family:'Playfair Display',serif;
+      font-size:2rem; font-weight:700;
+      color: rgba(232,168,138,.4);
+      flex-shrink:0; line-height:1;
+    }
+    .cert-item h4 { font-size:.9rem; font-weight:500; color:#fff; margin-bottom:6px; }
+    .cert-item p { font-size:.82rem; color:rgba(255,255,255,.5); line-height:1.6; }
+
+    /* ─── CONTACT ─────────────────────────────── */
     #contact {
-      text-align: center;
-      background: linear-gradient(135deg, #F7F3EB, #FAE8E2);
-      max-width: 100%;
-      padding: 90px 40px;
+      background:var(--ivory);
+      padding:100px 64px;
     }
-
-    #contact .contact-inner {
-      max-width: 600px;
-      margin: 0 auto;
+    .contact-wrap {
+      max-width:900px; margin:0 auto;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:80px; align-items:start;
     }
+    .contact-left .section-title { margin-bottom:16px; }
+    .contact-left > p { font-size:.97rem; color:var(--mid); line-height:1.85; margin-bottom:36px; }
 
-    #contact p {
-      font-size: 1.05rem;
-      color: #555;
-      line-height: 1.8;
-      margin-bottom: 32px;
+    .contact-items { display:flex; flex-direction:column; gap:18px; }
+    .contact-item {
+      display:flex; align-items:center; gap:14px;
+      text-decoration:none; color:var(--charcoal);
+      font-size:.9rem; transition:color .2s;
     }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
+    .contact-item:hover { color:var(--terra); }
+    .contact-item .ci-icon {
+      width:42px; height:42px; border-radius:50%;
+      background:var(--cream); display:flex;
+      align-items:center; justify-content:center;
+      font-size:1rem; flex-shrink:0;
+      transition:background .2s;
     }
+    .contact-item:hover .ci-icon { background:#FEE8DA; }
 
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      color: #B05A45;
-      text-decoration: none;
+    .whatsapp-cta {
+      display:flex; align-items:center; gap:12px;
+      background:#25D366; color:#fff;
+      text-decoration:none;
+      padding:16px 32px; border-radius:50px;
+      font-size:.88rem; font-weight:500;
+      margin-top:36px;
+      transition:background .2s, transform .15s;
+      width:fit-content;
     }
+    .whatsapp-cta:hover { background:#1ebe5a; transform:translateY(-2px); }
 
-    .contact-link:hover {
-      color: #8E4535;
-      text-decoration: underline;
+    .contact-right {
+      background:#fff; border-radius:16px;
+      padding:48px 40px; border:1px solid rgba(0,0,0,.06);
     }
-
-    .whatsapp-btn {
-      background: #25D366;
-      color: #fff !important;
-      padding: 12px 28px;
-      border-radius: 30px;
-      font-weight: 500;
-      text-decoration: none !important;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
-      transition: background 0.2s, transform 0.2s;
+    .contact-right h3 {
+      font-family:'Playfair Display',serif;
+      font-size:1.5rem; font-weight:700;
+      margin-bottom:8px;
     }
+    .contact-right p { font-size:.9rem; color:var(--mid); margin-bottom:28px; }
 
-    .whatsapp-btn:hover {
-      background: #1ebe5a;
-      transform: translateY(-2px);
-      text-decoration: none !important;
+    .form-row { display:flex; flex-direction:column; gap:14px; }
+    .form-row input, .form-row textarea {
+      width:100%; padding:13px 16px;
+      border:1.5px solid #E0D8CC; border-radius:6px;
+      font-family:'DM Sans',sans-serif; font-size:.9rem;
+      background:var(--ivory); color:var(--charcoal);
+      outline:none; transition:border-color .2s;
+      resize:none;
     }
+    .form-row input:focus, .form-row textarea:focus { border-color:var(--terra); }
+    .form-row textarea { height:100px; }
+    .form-submit {
+      width:100%; padding:14px;
+      background:var(--terra); color:#fff;
+      border:none; border-radius:6px;
+      font-family:'DM Sans',sans-serif;
+      font-size:.82rem; font-weight:500;
+      letter-spacing:2px; text-transform:uppercase;
+      cursor:pointer; transition:background .2s;
+    }
+    .form-submit:hover { background:var(--terra-d); }
 
-    /* FOOTER */
+    /* ─── FOOTER ──────────────────────────────── */
     footer {
-      padding: 28px 60px 36px;
-      font-size: 0.82rem;
-      color: #888;
-      border-top: 1px solid #EDE0D8;
-      background: #F7F3EB;
-      letter-spacing: 1px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
+      background:var(--charcoal);
+      padding:40px 64px;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:16px;
     }
-
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 4px;
-    }
-
     .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      font-style: italic;
-      font-weight: 500;
-      color: #B05A45;
-      letter-spacing: 1px;
+      font-family:'Playfair Display',serif;
+      font-size:1.2rem; font-style:italic;
+      color:rgba(255,255,255,.7);
     }
-
-    .footer-logo-sub {
-      font-family: 'Georgia', serif;
-      font-size: 0.62rem;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #5a4a44;
+    .footer-links { display:flex; gap:28px; }
+    .footer-links a {
+      font-size:.72rem; letter-spacing:1.5px; text-transform:uppercase;
+      color:rgba(255,255,255,.35); text-decoration:none;
+      transition:color .2s;
     }
+    .footer-links a:hover { color:rgba(255,255,255,.8); }
+    .footer-copy { font-size:.75rem; color:rgba(255,255,255,.25); }
 
-    .footer-socials {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .social-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      color: #B05A45;
-      text-decoration: none;
-      transition: color 0.2s, transform 0.2s;
-    }
-
-    .social-icon svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .social-icon:hover {
-      color: #8E4535;
-      transform: translateY(-2px);
-    }
-
-    .footer-copy {
-      color: #888;
-      font-size: 0.82rem;
-      letter-spacing: 1px;
-    }
-
-    /* CLASSES SECTION */
-    #classes {
-      background: #ffffff;
-      padding: 90px 60px;
-      max-width: 100%;
-    }
-
-    .classes-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3rem;
-      font-weight: 600;
-      color: #1a1a1a;
-      margin-bottom: 48px;
-      line-height: 1.2;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      max-width: 1100px;
-    }
-
-    .yoga-card {
-      background: #F7F3EB;
-      border-radius: 12px;
-      padding: 44px 40px;
-      border: 1px solid #EDE0D8;
-      transition: box-shadow 0.25s, transform 0.25s;
-    }
-
-    .yoga-card:hover {
-      box-shadow: 0 12px 40px rgba(176, 90, 69, 0.12);
-      transform: translateY(-4px);
-    }
-
-    .yoga-card-icon {
-      font-size: 2.2rem;
-      margin-bottom: 18px;
-    }
-
-    .yoga-card-badge {
-      display: inline-block;
-      padding: 5px 14px;
-      background: #FAE8E2;
-      color: #B05A45;
-      border-radius: 20px;
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .yoga-card-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: #1a1a1a;
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-
-    .yoga-card-desc {
-      font-size: 0.95rem;
-      color: #666;
-      line-height: 1.8;
-      margin-bottom: 18px;
-    }
-
-    .yoga-card-list {
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: #666;
-      line-height: 2.1;
-    }
-
-    .yoga-card-list li::marker {
-      color: #B05A45;
-    }
-
-    /* CLICKABLE CARD */
-    .yoga-card--link {
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .card-arrow {
-      font-size: 1.4rem;
-      color: #B05A45;
-      transition: transform 0.2s;
-    }
-
-    .yoga-card--link:hover .card-arrow {
-      transform: translateX(5px);
-    }
-
-    /* SUB-PAGE */
-    .sub-page {
-      position: fixed;
-      inset: 0;
-      background: #F7F3EB;
-      z-index: 200;
-      overflow-y: auto;
-      animation: fadeSlideIn 0.3s ease;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .sub-page-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 100px 60px 80px;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      font-family: 'Georgia', serif;
-      font-size: 0.88rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #B05A45;
-      cursor: pointer;
-      margin-bottom: 40px;
-      padding: 0;
-      transition: color 0.2s, gap 0.2s;
-    }
-
-    .back-btn:hover {
-      color: #8E4535;
-      gap: 10px;
-    }
-
-    /* BATCH SECTIONS */
-    .batch-section {
-      margin-bottom: 48px;
-    }
-
-    .batch-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: #1a1a1a;
-      margin-bottom: 20px;
-      letter-spacing: 0.5px;
-    }
-
-    .batch-card {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .batch-time {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #B05A45;
-      letter-spacing: 0.5px;
-    }
-
-    .batch-days {
-      font-size: 0.82rem;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #888;
-    }
-
-    .batch-start {
-      font-size: 0.9rem;
-      color: #555;
-      margin-top: 6px;
-    }
-
-    .batch-start strong {
-      color: #1a1a1a;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .hero-content { grid-template-columns: 1fr; padding: 0 32px; }
-      .hero-image-col { display: none; }
-      .hero { background-image: url('anjali.jpg'); background-size: cover; background-position: center top; }
-      .hero::before, .hero::after { display: none; }
-      .hero-content { padding-bottom: 100px; }
-      .hero h1 { font-size: 3.5rem; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
-      .hero-tagline, .hero-sub { color: rgba(255,255,255,0.85); }
-      .btn { background: #fff; color: #1a1a1a; }
-      .btn-outline { border-color: rgba(255,255,255,0.8); color: #fff; }
-      .hero-yoga-text { display: none; }
-      nav { padding: 16px 24px; }
-      nav ul { gap: 20px; }
-    }
-
-    @media (max-width: 768px) {
-      nav.scrolled { padding: 14px 24px; }
-      .hero h1 { font-size: 2.8rem; }
-      .about-inner { grid-template-columns: 1fr; padding: 0 24px; }
-      .about-photo { max-height: 400px; aspect-ratio: unset; }
-      .classes-grid { grid-template-columns: 1fr; }
-      .classes-inner { padding: 0 24px; }
-      .hero-socials { right: 24px; bottom: 30px; }
-      .contact-links { flex-direction: column; align-items: center; }
+    /* ─── RESPONSIVE ──────────────────────────── */
+    @media (max-width:900px) {
+      nav { padding:18px 28px; }
+      nav.solid { padding:14px 28px; }
+      .hero { grid-template-columns:1fr; height:auto; min-height:100vh; }
+      .hero-left { padding:120px 32px 60px; }
+      .hero-left::after { display:none; }
+      .hero-right { height:60vw; }
+      .hero-socials { left:32px; bottom:28px; }
+      #about { grid-template-columns:1fr; }
+      .about-img { height:70vw; }
+      .about-content { padding:60px 32px; }
+      #classes { padding:80px 28px; }
+      .classes-grid { grid-template-columns:1fr; }
+      #certifications { grid-template-columns:1fr; padding:80px 28px; }
+      #contact { padding:80px 28px; }
+      .contact-wrap { grid-template-columns:1fr; gap:48px; }
+      footer { padding:32px 28px; flex-direction:column; text-align:center; }
+      .skills-strip { padding:28px 28px; }
     }
   </style>
 </head>
@@ -844,237 +466,280 @@
 
   <!-- NAV -->
   <nav id="navbar">
-    <a href="#" class="logo">Move with Anjali</a>
-    <ul>
+    <a href="#" class="nav-logo">Move with Anjali</a>
+    <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#classes">Yoga Classes</a></li>
-      <li><a href="#contact">Contact Us</a></li>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#certifications">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- HERO — photo only -->
-  <div class="hero">
-    <div class="top-band">
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,0 H1440 V60 C1080,100 360,52 0,94 Z" fill="#EDD5C5" fill-opacity="0.55"/>
-        <path d="M0,94 C360,52 1080,100 1440,60" fill="none" stroke="#5C2E1E" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-      </svg>
-    </div>
-    <div class="hero-socials">
-      <a href="https://www.instagram.com/anuja_297" target="_blank" title="Instagram">📸</a>
-      <a href="https://www.linkedin.com/in/anjali-langade" target="_blank" title="LinkedIn">🔗</a>
-      <a href="mailto:anjalilangade@gmail.com" title="Email">📧</a>
-    </div>
-  </div>
-
-  <!-- BIO / ABOUT -->
-  <div id="about">
-    <div class="about-inner">
-      <div class="about-left">
-        <div class="about-photo">
-          <img src="anjali.jpg" alt="Anjali Langade yoga pose at temple">
-        </div>
-        <p class="section-label" style="margin-top:32px;">About</p>
-        <h2 class="section-title">Anjali<br>Langade</h2>
-
-        <div class="credentials">
-          <div class="credential-item">
-            <div class="credential-icon">🧘</div>
-            <div class="credential-text">
-              <strong>500-Hour RYT</strong>
-              Yoga Alliance Certified — Ashtanga Vinyasa
-            </div>
-          </div>
-          <div class="credential-item">
-            <div class="credential-icon">📍</div>
-            <div class="credential-text">
-              <strong>Bangalore, India</strong>
-              Available for in-person &amp; online sessions
-            </div>
-          </div>
-          <div class="credential-item">
-            <div class="credential-icon">🌿</div>
-            <div class="credential-text">
-              <strong>3+ Years of Practice</strong>
-              Practitioner at Cult.fit since 2022
-            </div>
-          </div>
-          <div class="credential-item">
-            <div class="credential-icon">📚</div>
-            <div class="credential-text">
-              <strong>M.Tech, NIT Warangal</strong>
-              Analytical mind applied to mindful movement
-            </div>
-          </div>
-        </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">500-Hour RYT · Yoga Alliance Certified · Bangalore</p>
+      <h1 class="hero-h1">
+        Find Your<br>
+        <em>Flow.</em><br>
+        Transform.
+      </h1>
+      <p class="hero-desc">
+        Ashtanga Vinyasa Yoga rooted in precise alignment, conscious breath, and deep intention — welcoming beginners and deepening established practices alike.
+      </p>
+      <div class="hero-ctas">
+        <a href="#classes" class="btn-primary">Explore Classes</a>
+        <a href="#contact" class="btn-ghost">Book a Session</a>
       </div>
-
-      <div class="about-right">
-        <div class="bio-text">
-          <p>
-            Anjali Langade is a <strong>500-Hour Registered Yoga Teacher (RYT)</strong> certified by the Yoga Alliance,
-            specialising in <strong>Ashtanga Vinyasa Yoga</strong>. With over three years of dedicated personal practice
-            and a deep understanding of the Primary and Intermediate Ashtanga Series, she brings precision,
-            warmth, and clarity to every class she leads.
-          </p>
-
-          <div class="bio-quote">
-            "Yoga is not about touching your toes. It's about what you learn on the way down."
-          </div>
-
-          <p>
-            Her journey into yoga began alongside a rigorous academic career — holding an <strong>M.Tech in
-            Transportation Engineering from NIT Warangal</strong> — which gave her a uniquely analytical lens
-            for understanding body mechanics, alignment, and the science behind movement. This blend of
-            intellect and intuition makes her instruction exceptionally clear and grounded.
-          </p>
-
-          <p>
-            During her <strong>500-Hour Teacher Training</strong>, Anjali immersed herself in Pranayama, Yoga
-            Theory, Ayurveda, Teaching Methodology, and Asana Alignment — building a holistic toolkit that
-            goes far beyond the physical postures. She is passionate about helping <strong>beginners build
-            confidence</strong>, break through hesitation, and discover a practice that is truly their own.
-          </p>
-
-          <p>
-            Whether you are stepping onto the mat for the very first time or deepening an existing practice,
-            Anjali creates a space that is welcoming, non-judgmental, and deeply transformative.
-          </p>
-        </div>
-
-        <div class="skills-grid" style="margin-top: 28px;">
-          <span class="skill-tag">Asana Alignment</span>
-          <span class="skill-tag">Vinyasa Flow</span>
-          <span class="skill-tag">Pranayama</span>
-          <span class="skill-tag">Ashtanga Primary Series</span>
-          <span class="skill-tag">Ashtanga Intermediate Series</span>
-          <span class="skill-tag">Class Sequencing</span>
-          <span class="skill-tag">Basic Anatomy</span>
-          <span class="skill-tag">Ayurveda Basics</span>
-        </div>
+      <div class="hero-socials">
+        <a href="https://www.instagram.com/anuja_297" target="_blank">Instagram</a>
+        <a href="https://www.linkedin.com/in/anjali-langade" target="_blank">LinkedIn</a>
+        <a href="mailto:anjalilangade@gmail.com">Email</a>
       </div>
     </div>
-  </div>
-
-  <!-- CLASSES -->
-  <section id="classes">
-    <p class="section-label">What We Offer</p>
-    <h2 class="classes-heading">Yoga Classes</h2>
-    <div class="cards-grid">
-
-      <div class="yoga-card yoga-card--link" onclick="showPage('group-classes-page')">
-        <h3 class="yoga-card-title">Online Group Classes</h3>
-        <span class="card-arrow">→</span>
+    <div class="hero-right">
+      <img src="anjali.jpg" alt="Anjali Langade — Yoga Instructor">
+      <span class="hero-vert">Ashtanga Vinyasa · Bangalore</span>
+      <div class="ryt-badge">
+        <strong>500H</strong>
+        <span>RYT Certified</span>
       </div>
-
-      <div class="yoga-card yoga-card--link" onclick="showPage('one-on-one-page')">
-        <h3 class="yoga-card-title">One-on-One Sessions</h3>
-        <span class="card-arrow">→</span>
-      </div>
-
     </div>
   </section>
 
-  <!-- ONLINE GROUP CLASSES SUB-PAGE -->
-  <div id="group-classes-page" class="sub-page" style="display:none;">
-    <div class="sub-page-inner">
-      <button class="back-btn" onclick="hidePage('group-classes-page')">← Back</button>
-      <p class="section-label">Online Group Classes</p>
-      <h2 class="classes-heading">Batch Timings</h2>
-
-      <div class="batch-section">
-        <h3 class="batch-heading">🌅 Morning</h3>
-        <div class="cards-grid">
-          <div class="yoga-card batch-card">
-            <p class="batch-time">6:30 - 7:30</p>
-            <p class="batch-days">Mon · Wed · Fri</p>
-            <p class="batch-start">Starting <strong>1 July 2026</strong></p>
-          </div>
-          <div class="yoga-card batch-card">
-            <p class="batch-time">7:30 - 8:30</p>
-            <p class="batch-days">Mon · Wed · Fri</p>
-            <p class="batch-start">Starting <strong>7 July 2026</strong></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="batch-section">
-        <h3 class="batch-heading">🌆 Evening</h3>
-        <div class="cards-grid">
-          <div class="yoga-card batch-card">
-            <p class="batch-time">5:30 - 6:30</p>
-            <p class="batch-days">Mon · Wed · Fri</p>
-            <p class="batch-start">Starting <strong>1 July 2026</strong></p>
-          </div>
-          <div class="yoga-card batch-card">
-            <p class="batch-time">6:30 - 7:30</p>
-            <p class="batch-days">Mon · Wed · Fri</p>
-            <p class="batch-start">Starting <strong>7 July 2026</strong></p>
-          </div>
-        </div>
-      </div>
-
+  <!-- SKILLS STRIP -->
+  <div class="skills-strip">
+    <span class="skills-label">Skills</span>
+    <div class="skills-scroll">
+      <span class="skill-pill">Yoga Instruction</span>
+      <span class="skill-pill skill-dot">·</span>
+      <span class="skill-pill">Asana Alignment</span>
+      <span class="skill-pill skill-dot">·</span>
+      <span class="skill-pill">Vinyasa Flow</span>
+      <span class="skill-pill skill-dot">·</span>
+      <span class="skill-pill">Pranayama</span>
+      <span class="skill-pill skill-dot">·</span>
+      <span class="skill-pill">Basic Anatomy</span>
+      <span class="skill-pill skill-dot">·</span>
+      <span class="skill-pill">Class Sequencing</span>
+      <span class="skill-pill skill-dot">·</span>
+      <span class="skill-pill">Ashtanga Primary Series</span>
+      <span class="skill-pill skill-dot">·</span>
+      <span class="skill-pill">Ashtanga Intermediate Series</span>
+      <span class="skill-pill skill-dot">·</span>
+      <span class="skill-pill">Ayurveda Basics</span>
     </div>
   </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-img">
+      <img src="anjali-nobg.png" alt="Anjali in yoga pose" style="object-fit:contain; object-position:bottom center; background:var(--cream);">
+      <div class="about-img-overlay"></div>
+    </div>
+    <div class="about-content">
+      <p class="section-eyebrow">About Anjali</p>
+      <h2 class="section-title">Where Science<br>Meets the Mat</h2>
+      <div class="about-body">
+        <p>
+          Anjali Langade is a <strong>500-Hour Registered Yoga Teacher</strong> certified by the Yoga Alliance, specialising in Ashtanga Vinyasa Yoga. With over three years of dedicated practice and a deep command of the Primary and Intermediate Ashtanga Series, she brings precision, warmth, and clarity to every class.
+        </p>
+        <p>
+          Her academic background — an <strong>M.Tech in Transportation Engineering from NIT Warangal</strong> — gives her a uniquely analytical approach to understanding body mechanics, alignment, and the science of movement. This blend of intellect and intuition makes her cues exceptionally clear and grounded.
+        </p>
+        <p>
+          Whether you are stepping onto the mat for the very first time or looking to deepen an existing practice, Anjali creates a space that is welcoming, non-judgmental, and deeply transformative.
+        </p>
+      </div>
+      <div class="credential-grid">
+        <div class="cred-card">
+          <strong>500-Hour RYT</strong>
+          <span>Yoga Alliance Certified</span>
+        </div>
+        <div class="cred-card">
+          <strong>Bangalore, India</strong>
+          <span>Online & In-Person</span>
+        </div>
+        <div class="cred-card">
+          <strong>3+ Years Practice</strong>
+          <span>Cult.fit · 2022–Present</span>
+        </div>
+        <div class="cred-card">
+          <strong>NIT Warangal</strong>
+          <span>M.Tech Engineering</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section id="classes">
+    <div class="classes-header">
+      <p class="section-eyebrow">How We Practice</p>
+      <h2 class="section-title">Classes for Every Journey</h2>
+      <p>From first-timers to experienced practitioners — find the format that works for your body, schedule, and goals.</p>
+    </div>
+
+    <div class="classes-grid">
+      <div class="class-card">
+        <span class="card-icon">💻</span>
+        <span class="card-mode online">Online · Live</span>
+        <h3>Personal Online Sessions</h3>
+        <p>One-on-one sessions over video call, tailored entirely to your body and goals. Learn from the comfort of home with full personal attention.</p>
+        <ul>
+          <li>Beginner-friendly to intermediate</li>
+          <li>Flexible scheduling across time zones</li>
+          <li>Alignment cues & breathwork coaching</li>
+          <li>Session recordings on request</li>
+        </ul>
+      </div>
+
+      <div class="class-card">
+        <span class="card-icon">🌐</span>
+        <span class="card-mode online">Online · Group</span>
+        <h3>Online Group Classes</h3>
+        <p>Join a small, focused group for guided Ashtanga Vinyasa — structured, energising, and community-driven. Great for consistency.</p>
+        <ul>
+          <li>Small groups for individual attention</li>
+          <li>Pranayama & meditation included</li>
+          <li>Weekly structured schedule</li>
+          <li>Interactive Q&A after each session</li>
+        </ul>
+      </div>
+
+      <div class="class-card">
+        <span class="card-icon">🧘</span>
+        <span class="card-mode offline">In-Person · Bangalore</span>
+        <h3>Personal Offline Sessions</h3>
+        <p>Meet in-person in Bangalore for hands-on, alignment-focused practice. Tactile adjustments and real-time feedback elevate your practice.</p>
+        <ul>
+          <li>Hands-on alignment corrections</li>
+          <li>Customised practice plans</li>
+          <li>Suitable for all levels</li>
+          <li>Pranayama & cool-down included</li>
+        </ul>
+      </div>
+
+      <div class="class-card">
+        <span class="card-icon">🌿</span>
+        <span class="card-mode offline">In-Person · Group</span>
+        <h3>Group Yoga Classes</h3>
+        <p>Experience the energy of collective practice in a warm, encouraging environment — designed to challenge, inspire, and build community.</p>
+        <ul>
+          <li>Ashtanga Vinyasa flow sequences</li>
+          <li>All experience levels welcome</li>
+          <li>Yoga theory & philosophy</li>
+          <li>Ayurveda & lifestyle tips</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS / JOURNEY -->
+  <section id="certifications">
+    <div class="cert-left">
+      <p class="section-eyebrow">Certifications & Journey</p>
+      <h2 class="section-title" style="color:#fff;">Rooted in<br>Deep Learning</h2>
+      <p>
+        Anjali's teaching is grounded in a rigorous 500-hour teacher training — a comprehensive immersion into the philosophy, science, and art of yoga.
+      </p>
+      <a href="#contact" class="btn-primary" style="width:fit-content;">Start Your Practice →</a>
+    </div>
+    <div class="cert-cards">
+      <div class="cert-item">
+        <span class="cert-num">01</span>
+        <div>
+          <h4>500 Hrs Ashtanga Vinyasa Teacher Training</h4>
+          <p>Yoga Alliance Certified · Sep–Oct 2025 · Practiced Primary & Intermediate Series, Pranayama, Yoga Theory, and Ayurveda.</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-num">02</span>
+        <div>
+          <h4>Teaching Methodology & Asana Alignment</h4>
+          <p>Gained practical knowledge of sequencing, verbal cueing, adjustments, and alignment principles across all levels.</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-num">03</span>
+        <div>
+          <h4>Yoga Practitioner · Cult.fit</h4>
+          <p>Ongoing dedicated personal practice since 2022 — building depth, consistency, and firsthand experience as a student.</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <span class="cert-num">04</span>
+        <div>
+          <h4>Languages</h4>
+          <p>Teaches in English, Hindi, and Marathi — making practice accessible to a wide range of students across India.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- CONTACT -->
-  <div id="contact">
-    <div class="contact-inner">
-      <p class="section-label">Let's Connect</p>
-      <h2 class="section-title" style="font-size:2rem;">Ready to Begin Your Journey?</h2>
-      <p>
-        Whether you have questions about which class is right for you, or you're ready to book
-        your first session — Anjali would love to hear from you.
-      </p>
-      <div class="contact-links">
-        <a href="https://wa.me/919011418493?text=Hi%20Anjali!%20I%27m%20interested%20in%20your%20yoga%20classes." target="_blank" class="contact-link whatsapp-btn">💬 WhatsApp Me</a>
-        <a href="mailto:anjalilangade@gmail.com" class="contact-link">📧 anjalilangade@gmail.com</a>
-        <a href="tel:+919011418493" class="contact-link">📞 +91 90114 18493</a>
-        <a href="https://www.instagram.com/anuja_297" target="_blank" class="contact-link">📸 @anuja_297</a>
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-title">Ready to Begin<br>Your Journey?</h2>
+        <p>Whether you have questions about which class is right for you, or you're ready to book your first session — Anjali would love to hear from you.</p>
+
+        <div class="contact-items">
+          <a href="mailto:anjalilangade@gmail.com" class="contact-item">
+            <span class="ci-icon">📧</span>
+            anjalilangade@gmail.com
+          </a>
+          <a href="tel:+919011418493" class="contact-item">
+            <span class="ci-icon">📞</span>
+            +91 90114 18493
+          </a>
+          <a href="https://www.instagram.com/anuja_297" target="_blank" class="contact-item">
+            <span class="ci-icon">📸</span>
+            @anuja_297
+          </a>
+          <a href="https://www.linkedin.com/in/anjali-langade" target="_blank" class="contact-item">
+            <span class="ci-icon">🔗</span>
+            anjali-langade
+          </a>
+        </div>
+
+        <a href="https://wa.me/919011418493?text=Hi%20Anjali!%20I%27m%20interested%20in%20your%20yoga%20classes." target="_blank" class="whatsapp-cta">
+          💬 &nbsp;Chat on WhatsApp
+        </a>
+      </div>
+
+      <div class="contact-right">
+        <h3>Send a Message</h3>
+        <p>Fill in your details and Anjali will get back to you within 24 hours.</p>
+        <div class="form-row">
+          <input type="text" placeholder="Your Name">
+          <input type="email" placeholder="Email Address">
+          <input type="tel" placeholder="Phone Number">
+          <textarea placeholder="Tell me about your yoga goals or any questions you have…"></textarea>
+          <button class="form-submit">Send Message</button>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-brand">
-      <span class="footer-logo">Move with Anjali</span>
-      <span class="footer-logo-sub">Strength · Balance · Flexibility</span>
+    <span class="footer-logo">Move with Anjali</span>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#classes">Classes</a>
+      <a href="#certifications">Journey</a>
+      <a href="#contact">Contact</a>
     </div>
-    <div class="footer-socials">
-      <a href="https://www.instagram.com/anuja_297" target="_blank" title="Instagram" class="social-icon">
-        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-      </a>
-      <a href="https://twitter.com" target="_blank" title="Twitter / X" class="social-icon">
-        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.736l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
-      <a href="https://www.threads.net" target="_blank" title="Threads" class="social-icon">
-        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.858-6.43 2.522-8.479C5.856 1.205 8.61.024 12.191 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.74-1.811-.513-.67-1.333-1.04-2.413-1.101a4.534 4.534 0 0 0-.105-.003c-.707 0-2.29.157-3.104 1.75l-1.818-.97C6.347 5.232 8.583 4.79 10.168 4.79c.05 0 .1 0 .149.003 1.613.092 2.938.698 3.832 1.756.81.96 1.27 2.256 1.37 3.87.68.257 1.308.598 1.869 1.023 1.543 1.154 2.384 2.73 2.384 4.39 0 .506-.057 1.026-.168 1.544-.478 2.246-1.839 4.055-3.907 5.245-1.596.911-3.508 1.373-5.511 1.379zm.24-6.386c1.394-.079 2.246-.708 2.524-1.868a3.33 3.33 0 0 0 .065-.665 11.97 11.97 0 0 0-2.593-.304c-.79.044-1.423.239-1.836.564-.346.274-.504.628-.474 1.05.04.583.39 1.07 1.003 1.368.41.197.86.288 1.311.288a3.2 3.2 0 0 0 0-.433z"/></svg>
-      </a>
-      <a href="https://www.youtube.com" target="_blank" title="YouTube" class="social-icon">
-        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-      </a>
-    </div>
+    <span class="footer-copy">© 2025 Anjali Langade · 500-Hour RYT · Bangalore, India</span>
   </footer>
 
   <script>
     const nav = document.getElementById('navbar');
-    const heroHeight = document.querySelector('.hero').offsetHeight;
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > heroHeight * 0.7);
+      nav.classList.toggle('solid', window.scrollY > 80);
     });
-
-    function showPage(id) {
-      const page = document.getElementById(id);
-      page.style.display = 'block';
-      window.scrollTo(0, 0);
-    }
-
-    function hidePage(id) {
-      const page = document.getElementById(id);
-      page.style.animation = 'none';
-      page.style.display = 'none';
-    }
   </script>
 
 </body>
