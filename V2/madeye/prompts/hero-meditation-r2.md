@@ -1,0 +1,9 @@
+Editorial studio portrait of the woman in the reference photos - keep her exact face, skin tone, features, small earrings and tight pulled-back bun so she is clearly recognisable. Keep the same composition, pose and framing as the generated reference image (centred lotus pose, eyes closed, chin mudra hands on knees, cropped just below the knees, camera at eye level, 85mm lens, landscape).
+
+Corrections to make versus the generated reference:
+1. BACKGROUND MUST BE WHITE: a bright, clean, slightly warm-white / ivory studio backdrop, evenly glowing, like an over-exposed white cyclorama. NOT amber, NOT orange, NOT gold, NOT beige. It stays white almost to the edges; only the very bottom corners fall off into soft warm dark brown wedges, exactly like a lit white backdrop seen against dark studio floor.
+2. SPLIT LIGHTING ON THE BODY: the glowing white backdrop behind her plus one soft key light from the camera-left side. So one half of her face and torso is softly lit in warm skin tones, and the other half falls into deep soft shadow - a clear light/shadow split down the middle of her body. Her body overall reads dark against the white background, with a gentle rim of light on both shoulders and the top of her head from the backdrop.
+3. SHORT SLEEVES: she wears a plain, fitted, short-sleeve (half-sleeve) dark chocolate-brown t-shirt and matching fitted dark leggings, no logos. Her forearms are bare.
+4. Keep the low-saturation, near-monochrome mood: white, ivory, mahogany, dark chocolate. Analog medium-format film look with fine grain and soft halation where the bright backdrop meets her dark silhouette. Matte, slightly lifted blacks, no HDR, no digital over-sharpening.
+
+Calm, still expression, lips soft, no smile. Clean studio: no props, no yoga mat, no room, no floor detail, no text, no typography, no watermark.

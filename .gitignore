@@ -23,4 +23,16 @@ desktop.ini
 dist/
 build/
 
-.claude/
+# Secrets — never commit
+.claude/token.txt
+token.txt
+*.token
+*.pem
+secrets/
+
+
+# Raw photo/video library — never commit (1.3 GB). Optimized copies live in assets/
+Images/
+
+# Throwaway design comparison pages — not part of the site
+_design-options/

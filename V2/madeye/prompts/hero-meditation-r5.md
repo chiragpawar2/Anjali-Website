@@ -1,0 +1,11 @@
+Subject: the woman in the reference photos (all but the last image); her face, hair, body proportions, expression and clothing must match HER photos exactly. The last image is a lighting and backdrop reference only; never its person or clothing.
+
+Hair: near-black, slicked flat, combed straight back from a low wide rounded hairline, dense clean temples, into a sleek low ponytail at the nape; crown a smooth unbroken oval, no bun or top-knot. The tail is one solid opaque dark strip beside her neck on viewer's right; no other loose strands, frizz, wave or streaks.
+
+Face: soft slightly wide oval, full rounded cheeks, soft jaw, small rounded chin, no contour hollows. Bold thick nearly straight dark brows set low. Eyes softly closed, lids smooth and flat, short straight lashes. Lips closed, matte, unpouted. Medium tan-brown skin, golden undertone, kept true under the light, not orange or bronze; un-retouched, no makeup, no freckles. Plain calm stillness.
+
+Body: petite, slim, small-boned, a large round head for her frame. Narrow sloping shoulders about 2.3 head-widths, softly dropped; thin arms; short high-waisted straight-sided torso, small bust, no hourglass.
+
+Clothing: two separate plain dark chocolate-brown pieces. A fitted, not skin-tight, matte crew-neck T-shirt like her light-blue one: neckline at the base of the neck covering collarbones and shoulders, short set-in sleeves to mid upper-arm, bare forearms, soft folds at the waist, untucked hem at the hip over the waistband of separate matte cropped leggings ending above bare ankles. Bare feet. Garment edges faintly visible in shadow. Strictly no off-shoulder, bare shoulders or collarbones, cleavage, long sleeves, bodysuit, nudity, logos.
+
+Keep exactly: full lotus pose, hands resting on knees, centred, symmetrical, facing camera, eyes closed. One hard warm spotlight from front-above lights only her face, neck and the tee's upper chest, ending in a sharp horizontal shadow line across the upper chest; everything below in deep chocolate shadow. A large soft cool off-white/light-grey circular backdrop glow surrounds her head. Dark chocolate-brown floor in the lower half; her soft cone shadow behind her. Warm matte low-contrast film grade, low grain. Landscape, 85mm, eye level. No props, mat or text.

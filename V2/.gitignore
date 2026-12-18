@@ -1,0 +1,8 @@
+# Mad Eye outputs stay local until a final image is copied into assets/
+madeye/generated/
+# never keep credentials in this project
+.env
+.env.*
+*.token
+*.pem
+.DS_Store
