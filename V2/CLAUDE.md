@@ -177,7 +177,19 @@ Sits **above the footer** (user: "add this section above footer", 2026-10-02).
   To use real posts: drop 4:5 images at `assets/ig-01..06.jpg`, update each `alt`, and point each `a.shot`
   `href` at its post URL. There is no Instagram API call - nothing here updates by itself.
 
-## Footer (built) - `#contact`
+## Offerings and Contact (built 2026-12-19)
+
+- Page order: hero, about, programs, **offerings** (`#offerings`), testimonials, instagram, **contact** (`#contact`), footer.
+- `section.offer`: **exactly four** equal tiles (user 2026-12-19: "create only 4 cards"): **1:1 Sessions, Duet
+  Sessions, Corporate Workshops, Retreat Yoga Sessions**. No group-class tiles. 4 columns, 2 at <=1100px, 1 on
+  phones. Each has a format line, title, three "what's covered" points (draft copy for Anjali to check),
+  **"Fee on request"** (never invent fees, dates or venues) and a prefilled WhatsApp "Enquire".
+- `section.contact`: contact rows plus `form#enquiry` (name, interest, message). JS composes the text and opens
+  WhatsApp or a `mailto:`. There is no backend and nothing is stored. Interest options mirror the four tiles.
+- Menu is Home, About, Sessions, Offerings, Testimonials, Contact. **The header now collapses below 1200px** (was
+  900px) and menu gap is 24px up to 1360px, so six links never crowd.
+
+## Footer (built)
 
 Composition benchmark: the user's Julie Granger footer reference - a thin row (copyright + links), a giant faint
 serif sign-off, then a full-bleed photo. User: use the beach photo and write "Let's move with Anjali".
